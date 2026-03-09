@@ -1,24 +1,30 @@
-# FastAPI Sample Application
+# Knowledge Base Q&A System
 
-A simple FastAPI application with user management and health check endpoints.
+A Streamlit application that allows users to upload documents, create a vector knowledge base, and perform semantic search.
 
 ## Features
-- Health check endpoint (`/health`)
-- User CRUD operations (`/users`)
-- Automatic Swagger UI documentation (`/docs`)
+- 📁 **File Upload**: Support for PDF, TXT, and DOCX files
+- 🔍 **Semantic Search**: Find relevant information using natural language queries
+- 💬 **Chat Interface**: Interactive Q&A with source citations
+- 🗄️ **Vector Storage**: Persistent vector database with ChromaDB
 
-## Setup
+## Installation
 ```bash
 pip install -r requirements.txt
-uvicorn main:app --reload
 ```
 
-## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET    | `/health` | Health check |
-| GET    | `/users` | Get all users |
-| POST   | `/users` | Create new user |
-| GET    | `/users/{user_id}` | Get user by ID |
-| PUT    | `/users/{user_id}` | Update user |
-| DELETE | `/users/{user_id}` | Delete user |
+## Usage
+```bash
+streamlit run app.py
+```
+
+## Architecture
+1. **Document Processing**: Extract text from uploaded files
+2. **Text Chunking**: Split documents into manageable chunks
+3. **Embedding Generation**: Create vector representations using Sentence Transformers
+4. **Vector Storage**: Store embeddings in ChromaDB with metadata
+5. **Retrieval & Generation**: Search relevant chunks and generate answers
+
+## Environment Variables
+- `STREAMLIT_SERVER_PORT`: Set custom port (default: 8501)
+- `CHROMA_DB_PATH`: Path for persistent vector storage (default: ./chroma_db)
